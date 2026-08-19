@@ -179,3 +179,13 @@ The **Signal Regiment** is a unit of the **Philippine Army** responsible for com
 ## License
 
 This project is developed as a trade test for the Computer Programmer position at Signal Regiment, Philippine Army.
+
+
+
+  Test the factory withEmployee state:
+  
+  $emp = App\Models\Employee::skip(5)->first(); 
+  // grab one with no user yet
+  $user = App\Models\User::factory()->withEmployee($emp)->create();
+  $user->employee; // → the linked Employee
+  $emp->fresh()->user; // → the linked User

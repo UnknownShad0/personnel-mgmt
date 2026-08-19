@@ -26,11 +26,23 @@ class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
+            'serial_number' => null, // null by default; use withEmployee() state to link
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
+    }
+
+    /**
+     * Link this user to an existing employee record.
+     * Usage: User::factory()->withEmployee($employee)->create()
+     */
+    public function withEmployee(\App\Models\Employee $employee): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'serial_number' => $employee->serial_number,
+        ]);
     }
 
     /**

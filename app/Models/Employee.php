@@ -118,4 +118,10 @@ class Employee extends Model
 
         return $query->where('status', $status);
     }
+
+    public function user()
+    {
+        return $this->hasOne(User::class, 'serial_number', 'serial_number');
+    }
+    
 }
