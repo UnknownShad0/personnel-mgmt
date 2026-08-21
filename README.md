@@ -189,3 +189,55 @@ This project is developed as a trade test for the Computer Programmer position a
   $user = App\Models\User::factory()->withEmployee($emp)->create();
   $user->employee; // → the linked Employee
   $emp->fresh()->user; // → the linked User
+
+
+
+    
+  Live Data Questions
+  
+  These pull from your actual PostgreSQL database in real time:
+  
+  - "How many total personnel are in the system?"
+  - "How many soldiers are currently active?"
+  - "How many soldiers are in Alpha Company?"
+  - "Which unit has the most personnel?"
+  - "How many soldiers are AWOL?"
+  - "How many soldiers are KIA?"
+  - "Give me a breakdown of all units and their count."
+  - "How many retired soldiers are there?"
+  - "What is the status breakdown of Bravo Company?"
+  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  System Knowledge Questions
+  
+  These are answered from the built-in knowledge in the system prompt:
+  
+  - "What does AWOL mean?"
+  - "What does KIA mean?"
+  - "What is the Signal Regiment?"
+  - "What units are part of the Signal Regiment?"
+  - "What is HHC?"
+  - "What is the difference between enlisted and officer ranks?"
+  - "What rank is above SGT?"
+  - "What does SSGT stand for?"
+  - "What is the serial number format?"
+  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  How-To / Navigation Questions
+  
+  - "How do I add a new soldier?"
+  - "How do I edit a soldier's record?"
+  - "How do I delete a record?"
+  - "How do I search for a soldier?"
+  - "How do I filter by unit?"
+  - "Where can I see the status breakdown?"
+  - "How do I log out?"
+  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  What It Cannot Answer
+  
+  - Specific soldier details by name (it only has aggregate counts, not individual records)
+  - Questions outside the system (weather, general knowledge, etc.) — well, it can, but it's not its purpose

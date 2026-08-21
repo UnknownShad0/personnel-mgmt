@@ -158,5 +158,158 @@
 </div>
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.14.1/cdn.min.js"></script>
+
+{{-- ── AI Chat Widget ── --}}
+@auth
+<div
+    x-data="{
+        open: false,
+        message: '',
+        messages: [
+            { role: 'assistant', text: 'Hello! I\'m your Signal Regiment assistant. Ask me about personnel data, statuses, ranks, or how to use this system.' }
+        ],
+        loading: false,
+        async send() {
+            const text = this.message.trim();
+            if (!text || this.loading) return;
+
+            this.messages.push({ role: 'user', text });
+            this.message = '';
+            this.loading = true;
+
+            await this.$nextTick();
+            this.scrollToBottom();
+
+            try {
+                const res = await fetch('{{ route('chat') }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Accept': 'application/json',
+                    },
+                    body: JSON.stringify({ message: text }),
+                });
+
+                const data = await res.json();
+                this.messages.push({ role: 'assistant', text: data.reply ?? 'Sorry, something went wrong.' });
+            } catch (e) {
+                this.messages.push({ role: 'assistant', text: 'Unable to reach the assistant. Please try again.' });
+            }
+
+            this.loading = false;
+            await this.$nextTick();
+            this.scrollToBottom();
+        },
+        scrollToBottom() {
+            const el = this.$refs.messages;
+            if (el) el.scrollTop = el.scrollHeight;
+        }
+    }"
+    class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+
+    {{-- Chat window --}}
+    <div
+        x-show="open"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0 translate-y-2 scale-95"
+        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+        x-transition:leave-end="opacity-0 translate-y-2 scale-95"
+        x-cloak
+        class="w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden"
+        style="height: 480px;">
+
+        {{-- Header --}}
+        <div class="flex items-center gap-3 px-4 py-3 shrink-0" style="background-color: #1A2B4A;">
+            <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-3 3-3-3z"/>
+                </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold text-white">Regiment Assistant</p>
+                <p class="text-[10px]" style="color: rgba(255,255,255,0.55);">Powered by Groq · Llama 3</p>
+            </div>
+            <button @click="open = false" class="text-white/60 hover:text-white transition-colors p-1 rounded">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        {{-- Messages --}}
+        <div x-ref="messages" class="flex-1 overflow-y-auto px-4 py-3 space-y-3 text-sm">
+            <template x-for="(msg, i) in messages" :key="i">
+                <div :class="msg.role === 'user' ? 'flex justify-end' : 'flex justify-start'">
+                    <div
+                        :class="msg.role === 'user'
+                            ? 'bg-[#1A2B4A] text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 max-w-[80%]'
+                            : 'bg-gray-100 text-gray-800 rounded-2xl rounded-tl-sm px-3.5 py-2.5 max-w-[80%]'"
+                        x-text="msg.text">
+                    </div>
+                </div>
+            </template>
+
+            {{-- Loading indicator --}}
+            <div x-show="loading" class="flex justify-start">
+                <div class="bg-gray-100 text-gray-500 rounded-2xl rounded-tl-sm px-3.5 py-2.5">
+                    <span class="inline-flex gap-1 items-center">
+                        <span class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0ms"></span>
+                        <span class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 150ms"></span>
+                        <span class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 300ms"></span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        {{-- Input --}}
+        <div class="px-3 py-3 border-t border-gray-100 shrink-0">
+            <form @submit.prevent="send()" class="flex items-center gap-2">
+                <input
+                    x-model="message"
+                    type="text"
+                    placeholder="Ask anything..."
+                    :disabled="loading"
+                    @keydown.enter.prevent="send()"
+                    class="flex-1 text-sm bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2
+                           focus:outline-none focus:ring-2 focus:border-transparent disabled:opacity-50"
+                    style="--tw-ring-color: #1A2B4A;"
+                />
+                <button
+                    type="submit"
+                    :disabled="loading || !message.trim()"
+                    class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0
+                           text-white transition-opacity disabled:opacity-40"
+                    style="background-color: #1A2B4A;">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    {{-- Toggle button --}}
+    <button
+        @click="open = !open"
+        class="w-14 h-14 rounded-full shadow-lg flex items-center justify-center
+               text-white transition-transform hover:scale-105 active:scale-95"
+        style="background-color: #1A2B4A;"
+        :title="open ? 'Close assistant' : 'Open assistant'">
+        <svg x-show="!open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-3 3-3-3z"/>
+        </svg>
+        <svg x-show="open" x-cloak class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+    </button>
+</div>
+@endauth
+
 </body>
 </html>
