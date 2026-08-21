@@ -165,10 +165,30 @@
     x-data="{
         open: false,
         message: '',
-        messages: [
-            { role: 'assistant', text: 'Hello! I\'m your Signal Regiment assistant. Ask me about personnel data, statuses, ranks, or how to use this system.' }
-        ],
+        messages: [],
         loading: false,
+
+        defaultMessage: { role: 'assistant', text: 'Hello! I\'m your Signal Regiment assistant. Ask me about personnel data, statuses, ranks, or how to use this system.' },
+
+        init() {
+            const saved = localStorage.getItem('chat_messages');
+            this.messages = saved ? JSON.parse(saved) : [this.defaultMessage];
+            this.$nextTick(() => this.scrollToBottom());
+        },
+
+        save() {
+            // Keep only the last 50 messages to avoid bloating localStorage
+            if (this.messages.length > 50) {
+                this.messages = [this.defaultMessage, ...this.messages.slice(-49)];
+            }
+            localStorage.setItem('chat_messages', JSON.stringify(this.messages));
+        },
+
+        clearHistory() {
+            this.messages = [this.defaultMessage];
+            localStorage.removeItem('chat_messages');
+        },
+
         async send() {
             const text = this.message.trim();
             if (!text || this.loading) return;
@@ -176,6 +196,7 @@
             this.messages.push({ role: 'user', text });
             this.message = '';
             this.loading = true;
+            this.save();
 
             await this.$nextTick();
             this.scrollToBottom();
@@ -198,9 +219,11 @@
             }
 
             this.loading = false;
+            this.save();
             await this.$nextTick();
             this.scrollToBottom();
         },
+
         scrollToBottom() {
             const el = this.$refs.messages;
             if (el) el.scrollTop = el.scrollHeight;
@@ -233,6 +256,12 @@
                 <p class="text-sm font-semibold text-white">Regiment Assistant</p>
                 <p class="text-[10px]" style="color: rgba(255,255,255,0.55);">Powered by Groq · Llama 3</p>
             </div>
+            <button @click="clearHistory()" title="Clear chat history" class="text-white/60 hover:text-white transition-colors p-1 rounded">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+            </button>
             <button @click="open = false" class="text-white/60 hover:text-white transition-colors p-1 rounded">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
