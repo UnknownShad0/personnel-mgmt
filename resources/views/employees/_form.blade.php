@@ -2,7 +2,7 @@
 
 {{-- Section: Service Identity --}}
 <div>
-    <h3 class="text-xs font-semibold uppercase tracking-widest mb-4" style="color: #6B7280;">Service Identity</h3>
+    <h3 class="text-xs font-semibold uppercase tracking-widest mb-4 text-secondary">Service Identity</h3>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
         {{-- Serial Number --}}
@@ -15,7 +15,7 @@
                    placeholder="e.g. 0-123456" required
                    class="w-full px-3.5 py-2.5 rounded-xl border bg-white text-sm text-gray-900
                           placeholder-gray-400 shadow-sm transition
-                          focus:outline-none focus:ring-2 focus:border-transparent
+                          focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
                           {{ $errors->has('serial_number') ? 'border-red-400 bg-red-50' : 'border-gray-300' }}">
             @error('serial_number')
                 <p class="text-xs text-red-600 flex items-center gap-1">
@@ -33,7 +33,7 @@
             <select id="rank" name="rank" required
                     class="w-full px-3.5 py-2.5 rounded-xl border bg-white text-sm text-gray-900
                            shadow-sm transition appearance-none
-                           focus:outline-none focus:ring-2 focus:border-transparent
+                           focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
                            bg-[url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 viewBox=%220 0 20 20%22%3E%3Cpath stroke=%22%236b7280%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.5%22 d=%22M6 8l4 4 4-4%22/%3E%3C/svg%3E')]
                            bg-no-repeat bg-[right_0.75rem_center] bg-[length:1.25em_1.25em] pr-10
                            {{ $errors->has('rank') ? 'border-red-400 bg-red-50' : 'border-gray-300' }}">
@@ -69,7 +69,7 @@
             <select id="status" name="status" required
                     class="w-full px-3.5 py-2.5 rounded-xl border bg-white text-sm text-gray-900
                            shadow-sm transition appearance-none
-                           focus:outline-none focus:ring-2 focus:border-transparent
+                           focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
                            bg-[url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 viewBox=%220 0 20 20%22%3E%3Cpath stroke=%22%236b7280%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.5%22 d=%22M6 8l4 4 4-4%22/%3E%3C/svg%3E')]
                            bg-no-repeat bg-[right_0.75rem_center] bg-[length:1.25em_1.25em] pr-10
                            {{ $errors->has('status') ? 'border-red-400 bg-red-50' : 'border-gray-300' }}">
@@ -89,7 +89,7 @@
 
 {{-- Section: Personal Information --}}
 <div>
-    <h3 class="text-xs font-semibold uppercase tracking-widest mb-4" style="color: #6B7280;">Personal Information</h3>
+    <h3 class="text-xs font-semibold uppercase tracking-widest mb-4 text-secondary">Personal Information</h3>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
         {{-- First Name --}}
@@ -101,7 +101,7 @@
                    value="{{ old('first_name', $employee->first_name ?? '') }}" required
                    class="w-full px-3.5 py-2.5 rounded-xl border bg-white text-sm text-gray-900
                           placeholder-gray-400 shadow-sm transition
-                          focus:outline-none focus:ring-2 focus:border-transparent
+                          focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
                           {{ $errors->has('first_name') ? 'border-red-400 bg-red-50' : 'border-gray-300' }}">
             @error('first_name')
                 <p class="text-xs text-red-600 flex items-center gap-1">
@@ -120,7 +120,7 @@
                    value="{{ old('middle_name', $employee->middle_name ?? '') }}"
                    class="w-full px-3.5 py-2.5 rounded-xl border bg-white text-sm text-gray-900
                           placeholder-gray-400 shadow-sm transition
-                          focus:outline-none focus:ring-2 focus:border-transparent
+                          focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
                           {{ $errors->has('middle_name') ? 'border-red-400 bg-red-50' : 'border-gray-300' }}">
             @error('middle_name')
                 <p class="text-xs text-red-600 flex items-center gap-1">
@@ -139,7 +139,7 @@
                    value="{{ old('last_name', $employee->last_name ?? '') }}" required
                    class="w-full px-3.5 py-2.5 rounded-xl border bg-white text-sm text-gray-900
                           placeholder-gray-400 shadow-sm transition
-                          focus:outline-none focus:ring-2 focus:border-transparent
+                          focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
                           {{ $errors->has('last_name') ? 'border-red-400 bg-red-50' : 'border-gray-300' }}">
             @error('last_name')
                 <p class="text-xs text-red-600 flex items-center gap-1">
@@ -158,7 +158,7 @@
                    value="{{ old('date_of_birth', isset($employee) && $employee->date_of_birth ? $employee->date_of_birth->format('Y-m-d') : '') }}"
                    class="w-full px-3.5 py-2.5 rounded-xl border bg-white text-sm text-gray-900
                           shadow-sm transition
-                          focus:outline-none focus:ring-2 focus:border-transparent
+                          focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
                           {{ $errors->has('date_of_birth') ? 'border-red-400 bg-red-50' : 'border-gray-300' }}">
             @error('date_of_birth')
                 <p class="text-xs text-red-600 flex items-center gap-1">
@@ -172,7 +172,7 @@
 
 {{-- Section: Assignment --}}
 <div>
-    <h3 class="text-xs font-semibold uppercase tracking-widest mb-4" style="color: #6B7280;">Assignment</h3>
+    <h3 class="text-xs font-semibold uppercase tracking-widest mb-4 text-secondary">Assignment</h3>
     <div class="grid grid-cols-1 gap-4">
 
         {{-- Unit --}}
@@ -183,7 +183,7 @@
             <select id="unit" name="unit" required
                     class="w-full px-3.5 py-2.5 rounded-xl border bg-white text-sm text-gray-900
                            shadow-sm transition appearance-none
-                           focus:outline-none focus:ring-2 focus:border-transparent
+                           focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
                            bg-[url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 viewBox=%220 0 20 20%22%3E%3Cpath stroke=%22%236b7280%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.5%22 d=%22M6 8l4 4 4-4%22/%3E%3C/svg%3E')]
                            bg-no-repeat bg-[right_0.75rem_center] bg-[length:1.25em_1.25em] pr-10
                            {{ $errors->has('unit') ? 'border-red-400 bg-red-50' : 'border-gray-300' }}">

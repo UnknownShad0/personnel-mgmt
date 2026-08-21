@@ -28,9 +28,8 @@
 
             <div class="flex flex-wrap gap-3 pt-2 border-t border-gray-100">
                 <button type="submit"
-                        class="inline-flex items-center gap-2 px-5 py-2.5 text-white text-sm font-semibold
-                               rounded-xl shadow-sm transition-opacity hover:opacity-90"
-                        style="background-color: #1A2B4A;">
+                        class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white text-sm font-semibold
+                               rounded-xl shadow-sm transition-opacity hover:opacity-90">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                     </svg>

@@ -5,14 +5,14 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
         <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style="background-color: rgba(26,43,74,0.08);">
-                <svg class="w-6 h-6" style="color: #1A2B4A;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4 4 4 0 004 4zm6-2a4 4 0 10-4-4"/>
                 </svg>
             </div>
             <div>
-                <p class="text-xs font-medium uppercase tracking-wide" style="color: #6B7280;">Total Personnel</p>
+                <p class="text-xs font-medium uppercase tracking-wide text-secondary">Total Personnel</p>
                 <p class="mt-0.5 text-3xl font-bold text-gray-900">{{ $totalPersonnel }}</p>
             </div>
         </div>
@@ -25,7 +25,7 @@
                 </svg>
             </div>
             <div>
-                <p class="text-xs font-medium uppercase tracking-wide" style="color: #6B7280;">Active</p>
+                <p class="text-xs font-medium uppercase tracking-wide text-secondary">Active</p>
                 <p class="mt-0.5 text-3xl font-bold text-emerald-600">{{ $activePersonnel }}</p>
             </div>
         </div>
@@ -42,7 +42,7 @@
             <div class="overflow-x-auto">
                 <table class="w-full text-sm">
                     <thead>
-                        <tr class="bg-gray-50 text-xs font-semibold uppercase tracking-wide" style="color: #6B7280;">
+                        <tr class="bg-gray-50 text-xs font-semibold uppercase tracking-wide text-secondary">
                             <th class="px-5 py-3 text-left">Unit</th>
                             <th class="px-5 py-3 text-right">Count</th>
                         </tr>
@@ -53,8 +53,7 @@
                                 <td class="px-5 py-3 text-gray-700">{{ $row->unit }}</td>
                                 <td class="px-5 py-3 text-right">
                                     <span class="inline-flex items-center justify-center min-w-[2rem] px-2 py-0.5
-                                                rounded-full text-xs font-semibold"
-                                          style="background-color: rgba(26,43,74,0.08); color: #1A2B4A;">
+                                                rounded-full text-xs font-semibold bg-primary/10 text-primary">
                                         {{ $row->total }}
                                     </span>
                                 </td>
@@ -77,7 +76,7 @@
             <div class="overflow-x-auto">
                 <table class="w-full text-sm">
                     <thead>
-                        <tr class="bg-gray-50 text-xs font-semibold uppercase tracking-wide" style="color: #6B7280;">
+                        <tr class="bg-gray-50 text-xs font-semibold uppercase tracking-wide text-secondary">
                             <th class="px-5 py-3 text-left">Status</th>
                             <th class="px-5 py-3 text-right">Count</th>
                         </tr>
@@ -121,7 +120,7 @@
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
                 <thead>
-                    <tr class="bg-gray-50 text-xs font-semibold uppercase tracking-wide" style="color: #6B7280;">
+                    <tr class="bg-gray-50 text-xs font-semibold uppercase tracking-wide text-secondary">
                         <th class="px-5 py-3 text-left">Unit</th>
                         <th class="px-5 py-3 text-right">Active</th>
                         <th class="px-5 py-3 text-right">AWOL</th>
@@ -141,7 +140,7 @@
                             <td class="px-5 py-3 text-right text-red-600 font-medium">
                                 {{ $rows->firstWhere('status', 'AWOL')->total ?? 0 }}
                             </td>
-                            <td class="px-5 py-3 text-right font-medium" style="color: #6B7280;">
+                            <td class="px-5 py-3 text-right text-secondary font-medium">
                                 {{ $rows->firstWhere('status', 'Retired')->total ?? 0 }}
                             </td>
                             <td class="px-5 py-3 text-right text-yellow-600 font-medium">
@@ -165,9 +164,8 @@
     {{-- CTA --}}
     <div>
         <a href="{{ route('employees.index') }}"
-           class="inline-flex items-center gap-2 px-5 py-2.5 text-white text-sm font-semibold
-                  rounded-xl shadow-sm transition-opacity hover:opacity-90"
-           style="background-color: #1A2B4A;">
+           class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white text-sm font-semibold
+                  rounded-xl shadow-sm transition-opacity hover:opacity-90">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4 4 4 0 004 4zm6-2a4 4 0 10-4-4"/>

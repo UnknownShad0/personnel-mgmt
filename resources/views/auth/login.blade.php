@@ -6,7 +6,7 @@
     <title>Sign In — Personnel Management System</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen flex flex-col" style="background-color: #1A2B4A;">
+<body class="min-h-screen flex flex-col bg-primary">
 
     <div class="flex-1 flex items-center justify-center px-4 py-12">
         <div class="w-full max-w-sm space-y-7">
@@ -20,7 +20,7 @@
                     </svg>
                 </div>
                 <h1 class="text-2xl font-bold text-white tracking-tight">Signal Regiment</h1>
-                <p class="mt-1 text-sm" style="color: #6B7280;">Personnel Management System</p>
+                <p class="mt-1 text-sm text-secondary">Personnel Management System</p>
             </div>
 
             {{-- Card --}}
@@ -54,9 +54,8 @@
                                placeholder="you@example.com"
                                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm text-gray-900
                                       placeholder-gray-400 shadow-sm transition
-                                      focus:outline-none focus:ring-2 focus:border-transparent
-                                      @error('email') border-red-400 bg-red-50 @enderror"
-                               style="@error('email') @else focus:ring-color: #1A2B4A; @enderror">
+                                      focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
+                                      @error('email') border-red-400 bg-red-50 @enderror">
                     </div>
 
                     {{-- Password --}}
@@ -67,7 +66,7 @@
                                placeholder="••••••••"
                                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm text-gray-900
                                       placeholder-gray-400 shadow-sm transition
-                                      focus:outline-none focus:ring-2 focus:border-transparent
+                                      focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
                                       @error('password') border-red-400 bg-red-50 @enderror">
                     </div>
 
@@ -75,23 +74,22 @@
                     <div class="flex items-center">
                         <label class="flex items-center gap-2 cursor-pointer">
                             <input type="checkbox" name="remember"
-                                   class="w-4 h-4 rounded border-gray-300 cursor-pointer">
+                                   class="w-4 h-4 rounded border-gray-300 cursor-pointer accent-primary">
                             <span class="text-sm text-gray-600">Remember me</span>
                         </label>
                     </div>
 
                     {{-- Submit --}}
                     <button type="submit"
-                            class="w-full py-2.5 px-4 text-white text-sm font-semibold rounded-xl shadow-sm
+                            class="w-full py-2.5 px-4 bg-primary text-white text-sm font-semibold rounded-xl shadow-sm
                                    transition-opacity hover:opacity-90 active:opacity-80
-                                   focus:outline-none focus:ring-2 focus:ring-offset-2"
-                            style="background-color: #1A2B4A;">
+                                   focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
                         Sign in
                     </button>
                 </form>
             </div>
 
-            <p class="text-center text-xs" style="color: #6B7280;">
+            <p class="text-center text-xs text-secondary">
                 Philippine Army &mdash; Signal Regiment
             </p>
         </div>

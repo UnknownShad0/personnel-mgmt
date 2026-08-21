@@ -5,12 +5,11 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
             <h2 class="text-xl font-bold text-gray-900">Personnel Records</h2>
-            <p class="text-sm mt-0.5" style="color: #6B7280;">{{ $employees->total() }} total record(s)</p>
+            <p class="text-sm mt-0.5 text-secondary">{{ $employees->total() }} total record(s)</p>
         </div>
         <a href="{{ route('employees.create') }}"
-           class="inline-flex items-center gap-2 px-4 py-2.5 text-white
-                  text-sm font-semibold rounded-xl shadow-sm transition-opacity hover:opacity-90 self-start sm:self-auto"
-           style="background-color: #1A2B4A;">
+           class="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-white
+                  text-sm font-semibold rounded-xl shadow-sm transition-opacity hover:opacity-90 self-start sm:self-auto">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
             </svg>
@@ -35,15 +34,14 @@
                            value="{{ $filters['search'] ?? '' }}"
                            placeholder="Name, serial number, or rank…"
                            class="w-full pl-9 pr-3.5 py-2 rounded-lg border border-gray-300 bg-white text-sm
-                                  focus:outline-none focus:ring-2 focus:border-transparent"
-                           style="--tw-ring-color: #1A2B4A;">
+                                  focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
                 </div>
             </div>
             <div class="space-y-1">
                 <label class="block text-xs font-medium text-gray-600">Unit</label>
                 <select name="unit"
                         class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm
-                               focus:outline-none focus:ring-2 focus:border-transparent appearance-none
+                               focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none
                                bg-[url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 viewBox=%220 0 20 20%22%3E%3Cpath stroke=%22%236b7280%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.5%22 d=%22M6 8l4 4 4-4%22/%3E%3C/svg%3E')]
                                bg-no-repeat bg-[right_0.5rem_center] bg-[length:1.25em_1.25em] pr-8">
                     <option value="">All Units</option>
@@ -56,7 +54,7 @@
                 <label class="block text-xs font-medium text-gray-600">Status</label>
                 <select name="status"
                         class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm
-                               focus:outline-none focus:ring-2 focus:border-transparent appearance-none
+                               focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none
                                bg-[url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 viewBox=%220 0 20 20%22%3E%3Cpath stroke=%22%236b7280%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.5%22 d=%22M6 8l4 4 4-4%22/%3E%3C/svg%3E')]
                                bg-no-repeat bg-[right_0.5rem_center] bg-[length:1.25em_1.25em] pr-8">
                     <option value="">All Statuses</option>
@@ -68,8 +66,7 @@
         </div>
         <div class="flex items-center gap-2 mt-3">
             <button type="submit"
-                    class="px-4 py-2 text-white text-sm font-medium rounded-lg transition-opacity hover:opacity-90"
-                    style="background-color: #1A2B4A;">
+                    class="px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg transition-opacity hover:opacity-90">
                 Apply Filters
             </button>
             <a href="{{ route('employees.index') }}"
@@ -85,7 +82,7 @@
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
                 <thead>
-                    <tr class="bg-gray-50 border-b border-gray-200 text-xs font-semibold uppercase tracking-wide" style="color: #6B7280;">
+                    <tr class="bg-gray-50 border-b border-gray-200 text-xs font-semibold uppercase tracking-wide text-secondary">
                         <th class="px-5 py-3.5 text-left">Serial No.</th>
                         <th class="px-5 py-3.5 text-left">Rank &amp; Name</th>
                         <th class="px-5 py-3.5 text-left">Unit</th>
@@ -111,8 +108,7 @@
                             </td>
                             <td class="px-5 py-3.5">
                                 <a href="{{ route('employees.show', $employee) }}"
-                                   class="font-semibold hover:underline"
-                                   style="color: #1A2B4A;">
+                                   class="font-semibold text-primary hover:underline">
                                     {{ $employee->rank }} {{ $employee->last_name }}, {{ $employee->first_name }}
                                 </a>
                             </td>
@@ -183,18 +179,17 @@
                 <div class="flex items-start justify-between gap-3 mb-3">
                     <div class="min-w-0">
                         <a href="{{ route('employees.show', $employee) }}"
-                           class="font-semibold hover:underline leading-snug block"
-                           style="color: #1A2B4A;">
+                           class="font-semibold text-primary hover:underline leading-snug block">
                             {{ $employee->rank }} {{ $employee->last_name }}, {{ $employee->first_name }}
                         </a>
-                        <p class="text-xs font-mono mt-0.5" style="color: #6B7280;">{{ $employee->serial_number }}</p>
+                        <p class="text-xs font-mono mt-0.5 text-secondary">{{ $employee->serial_number }}</p>
                     </div>
                     <span class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium {{ $badge }}">
                         {{ $employee->status }}
                     </span>
                 </div>
                 <div class="text-sm text-gray-600 mb-4">
-                    <span class="text-xs block" style="color: #6B7280;">Unit</span>
+                    <span class="text-xs block text-secondary">Unit</span>
                     {{ $employee->unit }}
                 </div>
                 <div class="flex gap-2 pt-3 border-t border-gray-100">

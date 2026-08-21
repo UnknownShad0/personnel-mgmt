@@ -6,8 +6,7 @@
         <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
             <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                 <div class="flex items-center gap-4">
-                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-xl font-bold text-white shrink-0"
-                         style="background-color: #1A2B4A;">
+                    <div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-xl font-bold text-white shrink-0">
                         {{ strtoupper(substr($employee->last_name, 0, 1)) }}
                     </div>
                     <div>
@@ -17,8 +16,8 @@
                                 {{ $employee->middle_name }}
                             @endif
                         </h2>
-                        <p class="text-sm mt-0.5" style="color: #6B7280;">{{ $employee->unit }}</p>
-                        <p class="text-xs font-mono mt-1" style="color: #6B7280;">SN: {{ $employee->serial_number }}</p>
+                        <p class="text-sm mt-0.5 text-secondary">{{ $employee->unit }}</p>
+                        <p class="text-xs font-mono mt-1 text-secondary">SN: {{ $employee->serial_number }}</p>
                     </div>
                 </div>
                 <div class="sm:shrink-0">
@@ -41,7 +40,7 @@
 
         {{-- ── Details ── --}}
         <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
-            <h3 class="text-xs font-semibold uppercase tracking-widest mb-4" style="color: #6B7280;">Service Information</h3>
+            <h3 class="text-xs font-semibold uppercase tracking-widest mb-4 text-secondary">Service Information</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
                 <div class="flex items-start gap-3">
@@ -135,9 +134,8 @@
         {{-- ── Actions ── --}}
         <div class="flex flex-wrap items-center gap-3">
             <a href="{{ route('employees.edit', $employee) }}"
-               class="inline-flex items-center gap-2 px-4 py-2.5 text-white text-sm font-semibold
-                      rounded-xl shadow-sm transition-opacity hover:opacity-90"
-               style="background-color: #1A2B4A;">
+               class="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-white text-sm font-semibold
+                      rounded-xl shadow-sm transition-opacity hover:opacity-90">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                           d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>

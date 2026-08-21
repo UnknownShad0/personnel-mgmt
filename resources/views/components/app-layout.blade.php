@@ -26,13 +26,12 @@
     {{-- ── Sidebar ── --}}
     <aside
         :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-        class="fixed inset-y-0 left-0 z-30 w-64 flex flex-col
+        class="fixed inset-y-0 left-0 z-30 w-64 flex flex-col bg-primary
                transition-transform duration-200 ease-in-out
-               lg:translate-x-0"
-        style="background-color: #1A2B4A;">
+               lg:translate-x-0">
 
         {{-- Branding --}}
-        <div class="h-16 flex items-center gap-3 px-5 shrink-0" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+        <div class="h-16 flex items-center gap-3 px-5 shrink-0 border-b border-white/10">
             <div class="w-8 h-8 rounded flex items-center justify-center shrink-0 bg-white/10">
                 <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -41,13 +40,13 @@
             </div>
             <div class="min-w-0">
                 <p class="text-sm font-semibold leading-tight text-white truncate">Signal Regiment</p>
-                <p class="text-[10px] leading-tight truncate" style="color: #6B7280;">Philippine Army</p>
+                <p class="text-[10px] leading-tight text-secondary truncate">Philippine Army</p>
             </div>
         </div>
 
         {{-- Nav --}}
         <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
-            <p class="px-3 pt-1 pb-2 text-[10px] font-semibold uppercase tracking-widest" style="color: #6B7280;">Navigation</p>
+            <p class="px-3 pt-1 pb-2 text-[10px] font-semibold uppercase tracking-widest text-secondary">Navigation</p>
 
             <a href="{{ route('dashboard') }}"
                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors
@@ -76,14 +75,14 @@
 
         {{-- User info at bottom --}}
         @auth
-        <div class="px-3 py-4 shrink-0" style="border-top: 1px solid rgba(255,255,255,0.08);">
+        <div class="px-3 py-4 shrink-0 border-t border-white/10">
             <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-white/5">
                 <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-white/20 text-white">
                     {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                 </div>
                 <div class="min-w-0 flex-1">
                     <p class="text-xs font-medium text-white truncate">{{ auth()->user()->name }}</p>
-                    <p class="text-[10px] truncate" style="color: #6B7280;">{{ auth()->user()->email }}</p>
+                    <p class="text-[10px] text-secondary truncate">{{ auth()->user()->email }}</p>
                 </div>
             </div>
         </div>
@@ -105,13 +104,13 @@
 
             {{-- Page title --}}
             <div class="flex-1 min-w-0">
-                <h1 class="text-base font-semibold truncate" style="color: #1A2B4A;">{{ $header ?? 'Personnel Management System' }}</h1>
+                <h1 class="text-base font-semibold text-primary truncate">{{ $header ?? 'Personnel Management System' }}</h1>
             </div>
 
             {{-- Right actions --}}
             @auth
             <div class="flex items-center gap-3">
-                <span class="hidden sm:block text-sm" style="color: #6B7280;">{{ auth()->user()->name }}</span>
+                <span class="hidden sm:block text-sm text-secondary">{{ auth()->user()->name }}</span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit"
@@ -245,7 +244,7 @@
         style="height: 480px;">
 
         {{-- Header --}}
-        <div class="flex items-center gap-3 px-4 py-3 shrink-0" style="background-color: #1A2B4A;">
+        <div class="flex items-center gap-3 px-4 py-3 shrink-0 bg-primary">
             <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -254,7 +253,7 @@
             </div>
             <div class="flex-1 min-w-0">
                 <p class="text-sm font-semibold text-white">Regiment Assistant</p>
-                <p class="text-[10px]" style="color: rgba(255,255,255,0.55);">Powered by Groq · Llama 3</p>
+                <p class="text-[10px] text-white/55">Powered by Groq · Llama 3</p>
             </div>
             <button @click="clearHistory()" title="Clear chat history" class="text-white/60 hover:text-white transition-colors p-1 rounded">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -275,7 +274,7 @@
                 <div :class="msg.role === 'user' ? 'flex justify-end' : 'flex justify-start'">
                     <div
                         :class="msg.role === 'user'
-                            ? 'bg-[#1A2B4A] text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 max-w-[80%]'
+                            ? 'bg-primary text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 max-w-[80%]'
                             : 'bg-gray-100 text-gray-800 rounded-2xl rounded-tl-sm px-3.5 py-2.5 max-w-[80%]'"
                         x-text="msg.text">
                     </div>
@@ -304,15 +303,13 @@
                     :disabled="loading"
                     @keydown.enter.prevent="send()"
                     class="flex-1 text-sm bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2
-                           focus:outline-none focus:ring-2 focus:border-transparent disabled:opacity-50"
-                    style="--tw-ring-color: #1A2B4A;"
+                           focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent disabled:opacity-50"
                 />
                 <button
                     type="submit"
                     :disabled="loading || !message.trim()"
                     class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0
-                           text-white transition-opacity disabled:opacity-40"
-                    style="background-color: #1A2B4A;">
+                           bg-primary text-white transition-opacity disabled:opacity-40">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                               d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
@@ -326,8 +323,7 @@
     <button
         @click="open = !open"
         class="w-14 h-14 rounded-full shadow-lg flex items-center justify-center
-               text-white transition-transform hover:scale-105 active:scale-95"
-        style="background-color: #1A2B4A;"
+               bg-primary text-white transition-transform hover:scale-105 active:scale-95"
         :title="open ? 'Close assistant' : 'Open assistant'">
         <svg x-show="!open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
